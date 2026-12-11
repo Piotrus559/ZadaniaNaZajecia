@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Katalog Gier</title>
+        <link rel="stylesheet" href="static/KatalogGier/style.css">
+    </head>
+    <body>
+        <header>
+            <h1>Katalog Gier</h1>   
+        </header>
+        <button onclick="WyswietlAPI(1)">API - Domyślne</button>
+        <br>
+        <button onclick="WyswietlAPI(2)">API - Posortowane Według Daty</button>
+        <br>
+        <button onclick="WyswietlAPI(3)">API - Tylko dostępne gry</button>
+        <br>
+        <button onclick="WyswietlAPI(4)">API - Ostatnia dodana gra</button>
+        <br>
+        <br>
+        <form id="FormularzDodania">
+            {% csrf_token %}
+            <label>Tytuł:
+                <input type="text" id="Tytul" required>
+            </label>
+            <label>Data wydania:
+                <input type="date" id="DataWydania" required>
+            </label>
+            <label>Twórcy:
+                <input type="text" id="Tworcy" required>
+            </label>
+            <label>Wydawca:
+                <input type="text" id="Wydawca" required>
+            </label>
+            <label>Dostępna:
+                <input type="checkbox" id="Dostepna">
+            </label>
+            <label>Multiplayer:
+                <input type="checkbox" id="Multiplayer">
+            </label>
+            <label>Coop:
+                <input type="checkbox" id="Coop">
+            </label>
+            <button type="submit">Dodaj</button>
+        </form>
+        <p id="form_message" role="status"></p>
+        <script src="static/KatalogGier/skrypt.js"></script>
+    </body>
+</html>
